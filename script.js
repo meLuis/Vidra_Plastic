@@ -46,7 +46,8 @@ async function loadProducts() {
         // Cargar datos desde Supabase usando la vista pública (ProductosPublicos)
         const { data, error } = await supabase
             .from('ProductosPublicos')
-            .select('*');
+            .select('*')
+            .order('SKU', { ascending: true });
         
         if (error) {
             console.error('Error al cargar desde Supabase:', error);
