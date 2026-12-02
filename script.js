@@ -135,8 +135,8 @@ function formatPrice(price) {
     return `S/ ${priceNum.toFixed(2)}`;
 }
 
-// Nota de precio: los precios publicados son por unidad comprando por ciento
-const PRICE_NOTE = 'c/u · por ciento (mín. 100 und)';
+// Nota de precio: los precios publicados son por unidad comprando desde 25 und
+const PRICE_NOTE = 'c/u · desde 25 und';
 function priceNoteHTML(price) {
     return normalizePrice(price) === null ? '' : `<div class="price-note">${PRICE_NOTE}</div>`;
 }
@@ -288,7 +288,7 @@ function openProductModal(code) {
                 <div class="product-code">Código: ${safeCode}</div>
                 <div class="modal-price">${formatPrice(price)}</div>
                 ${priceNoteHTML(price)}
-                <p class="modal-price-info">Precio por unidad en compras por ciento (mínimo 100 unidades). ¿Necesitas menos? Consúltanos el precio por WhatsApp.</p>
+                <p class="modal-price-info">Precio por unidad en compras desde 25 unidades. ¿Necesitas menos? Consúltanos el precio por WhatsApp.</p>
                 <div class="modal-details">
                     <div class="detail-row">
                         <span class="detail-label">Categoría:</span>
@@ -674,7 +674,7 @@ function updateCartUI() {
                 <div class="cart-item-info">
                     <div class="cart-item-name">${safeName}</div>
                     <div class="cart-item-code">Código: ${safeCode}</div>
-                    <div class="cart-item-price">${formatPrice(item.price)}${normalizePrice(item.price) === null ? '' : ' <span class="price-note-inline">c/u por ciento</span>'}</div>
+                    <div class="cart-item-price">${formatPrice(item.price)}${normalizePrice(item.price) === null ? '' : ' <span class="price-note-inline">c/u desde 25 und</span>'}</div>
                     <div class="cart-item-controls">
                         <div class="quantity-control">
                             <button class="quantity-btn" type="button" data-action="decrease" data-code="${safeCode}">−</button>
@@ -779,7 +779,7 @@ function sendWhatsAppOrder() {
         const subtotal = unit === null ? null : unit * item.quantity;
         message += `${index + 1}. ${item.name}\n`;
         message += `   Código: ${item.code}\n`;
-        message += `   Cantidad: ${item.quantity}x - ${formatPrice(item.price)} c/u (precio por ciento)\n`;
+        message += `   Cantidad: ${item.quantity}x - ${formatPrice(item.price)} c/u (precio desde 25 und)\n`;
         message += `   Subtotal: ${subtotal === null ? 'Consultar precio' : formatPrice(subtotal)}\n\n`;
     });
     
@@ -790,7 +790,7 @@ function sendWhatsAppOrder() {
     const hasUnknown = totals.some(v => v === null);
     const totalKnown = totals.reduce((sum, v) => sum + (v || 0), 0);
     message += hasUnknown ? `*Total: Consultar*` : `*Total referencial: S/ ${totalKnown.toFixed(2)}*`;
-    message += '\n\n_Precios por unidad válidos en compras por ciento (mín. 100 und). Para cantidades menores, por favor confirmar precio._';
+    message += '\n\n_Precios por unidad válidos en compras desde 25 und. Para cantidades menores, por favor confirmar precio._';
     
     // Codificar mensaje para URL
     const encodedMessage = encodeURIComponent(message);
