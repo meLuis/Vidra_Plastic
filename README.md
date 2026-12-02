@@ -44,7 +44,7 @@ Tienda en línea moderna para VidraPlastic, empresa peruana especializada en env
 - ✅ Migración automática de formato antiguo (sin timestamp) al nuevo formato
 
 ### 💬 Integración WhatsApp
-- ✅ Envío de pedido formateado a **966412465** vía `wa.me`
+- ✅ Envío de pedido formateado a **51 966412465** vía `wa.me`
 - ✅ Mensaje detallado con:
   - Lista numerada de productos
   - Códigos SKU internos
